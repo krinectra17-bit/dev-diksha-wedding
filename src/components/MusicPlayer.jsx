@@ -147,7 +147,7 @@ export default function MusicPlayer({
         ref={audioRef}
         src={weddingData.audio.musicSrc}
         loop
-        preload="auto"
+        preload="metadata"
       />
 
       {showControls && (

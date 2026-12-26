@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { weddingData } from '../data/weddingData';
 import { CornerOrnament, RoyalDivider } from './RoyalOrnaments';
@@ -132,61 +133,63 @@ export default function CoupleGallery({ lang }) {
         </div>
       </div>
 
-      {activePhoto && (
-        <div
-          className="lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activePhoto.caption[lang]}
-          onClick={closeLightbox}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          <div className="lightbox-shell" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="lightbox-close-btn"
-              onClick={closeLightbox}
-              aria-label={t.close}
-            >
-              <X size={22} />
-            </button>
+      {activePhoto &&
+        createPortal(
+          <div
+            className="lightbox-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePhoto.caption[lang]}
+            onClick={closeLightbox}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div className="lightbox-shell" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className="lightbox-close-btn"
+                onClick={closeLightbox}
+                aria-label={t.close}
+              >
+                <X size={22} />
+              </button>
 
-            <button
-              type="button"
-              className="lightbox-nav-btn lightbox-prev"
-              onClick={showPrev}
-              aria-label={t.prev}
-            >
-              <ChevronLeft size={26} />
-            </button>
+              <button
+                type="button"
+                className="lightbox-nav-btn lightbox-prev"
+                onClick={showPrev}
+                aria-label={t.prev}
+              >
+                <ChevronLeft size={26} />
+              </button>
 
-            <div className="lightbox-media-box">
-              <img
-                key={activePhoto.id}
-                src={activePhoto.src}
-                alt={activePhoto.alt[lang]}
-                className="lightbox-img"
-              />
-              <div className="lightbox-footer">
-                <p className="lightbox-caption">{activePhoto.caption[lang]}</p>
-                <span className="lightbox-counter">
-                  {activeIndex + 1} / {photos.length}
-                </span>
+              <div className="lightbox-media-box">
+                <img
+                  key={activePhoto.id}
+                  src={activePhoto.src}
+                  alt={activePhoto.alt[lang]}
+                  className="lightbox-img"
+                />
+                <div className="lightbox-footer">
+                  <p className="lightbox-caption">{activePhoto.caption[lang]}</p>
+                  <span className="lightbox-counter">
+                    {activeIndex + 1} / {photos.length}
+                  </span>
+                </div>
               </div>
-            </div>
 
-            <button
-              type="button"
-              className="lightbox-nav-btn lightbox-next"
-              onClick={showNext}
-              aria-label={t.next}
-            >
-              <ChevronRight size={26} />
-            </button>
-          </div>
-        </div>
-      )}
+              <button
+                type="button"
+                className="lightbox-nav-btn lightbox-next"
+                onClick={showNext}
+                aria-label={t.next}
+              >
+                <ChevronRight size={26} />
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
