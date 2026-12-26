@@ -59,6 +59,18 @@ export default function FinalBlessingSection({ lang }) {
             <span>{t.backToTop}</span>
           </a>
         </div>
+
+        <p className="footer-credit">
+          <span className="footer-credit-label">Designed &amp; Developed by </span>
+          <a
+            href="https://krinectra.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-credit-link"
+          >
+            Krinectra
+          </a>
+        </p>
       </div>
     </footer>
   );
